@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* ---------------- CYBERPUNK CATEGORY PAGE ---------------- */
+
+.cyber-title {
+    font-size: 42px;
+    font-weight: 900;
+    color: #ffe066;
+    text-shadow: 0 0 12px #ffe066;
+    margin-bottom: 25px;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* СОРТУВАННЯ (HUD style) */
+.cyber-sort {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 230, 0, 0.35);
+    box-shadow: 0 0 20px rgba(255, 230, 0, 0.2);
+    backdrop-filter: blur(6px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cyber-select {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 12px;
+    border-radius: 10px;
+    outline: none;
+    color: #ffe066;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.cyber-select:hover {
+    border-color: #ffe066;
+    box-shadow: 0 0 10px #ffe066;
+}
+
+/* Грід з товарами */
+.cyber-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 26px;
+}
+
+/* Картка товару */
+.cyber-card {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255, 230, 0, 0.25);
+    border-radius: 18px;
+    padding: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 18px rgba(255, 230, 0, 0.15);
+    transition: 0.28s;
+    cursor: pointer;
+    position: relative;
+}
+
+.cyber-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 26px rgba(255, 230, 0, 0.32);
+}
+
+/* Картинка */
+.cyber-img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    transition: 0.25s;
+}
+
+.cyber-card:hover .cyber-img {
+    transform: scale(1.05);
+}
+
+/* Ціна */
+.cyber-price {
+    color: #ffd34a;
+    font-weight: 700;
+    text-shadow: 0 0 10px #ffd34a;
+}
+
+/* Кнопка */
+.cyber-btn {
+    background: linear-gradient(90deg, #ffe066, #ffea9c);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    transition: 0.2s;
+    margin-top: 10px;
+}
+
+.cyber-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 16px #ffe066;
+}
+</style>
+
+<h1 class="cyber-title">{{ category.name }}</h1>
+
+<!-- СОРТУВАННЯ -->
+<div class="cyber-sort">
+    <label class="text-white/70 mr-3">Сортувати:</label>
+
+    <select onchange="location.href='?sort=' + this.value" class="cyber-select">
+        <option value="">Без сортування</option>
+        <option value="new" {% if sort == 'new' %}selected{% endif %}>Новинки</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Ціна ↑</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Ціна ↓</option>
+    </select>
+</div>
+
+<!-- САМЕ МЕНЮ -->
+<div class="cyber-grid">
+    {% for product in products %}
+    <a href="{{ product.get_absolute_url }}" class="cyber-card">
+
+        <img src="{{ product.image.url }}" class="cyber-img">
+
+        <div class="font-bold text-xl text-white mb-1">
+            {{ product.name }}
+        </div>
+
+        <div class="text-white/60 text-sm mb-2">
+            {{ product.description|truncatechars:110 }}
+        </div>
+
+        <div class="cyber-price text-lg mb-3">
+            {{ product.price }} ₴
+        </div>
+
+        <button
+            class="cyber-btn"
+            onclick="event.preventDefault(); event.stopPropagation(); addToCart({{ product.id }});"
+        >
+            В кошик
+        </button>
+
+    </a>
+    {% empty %}
+        <p class="text-white/40">Тут пока немає товарів…</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

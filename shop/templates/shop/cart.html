@@ -1,0 +1,125 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto mt-20 text-white">
+
+    <h1 class="text-4xl font-bold mb-10 text-center">Ваше замовлення</h1>
+
+    {% if cart_items %}
+        <div class="space-y-6">
+
+            {% for item in cart_items %}
+            <div class="flex items-center bg-white/10 p-4 rounded-xl shadow-xl backdrop-blur-md"
+                 data-item-id="{{ item.id }}">
+
+                <!-- Картинка -->
+                <img src="{{ item.image }}"
+                     class="w-24 h-24 rounded-xl object-cover shadow-xl">
+
+                <!-- Название + цена -->
+                <div class="ml-6 flex-1">
+                    <p class="text-2xl font-semibold">{{ item.name }}</p>
+                    <p class="text-white/60 text-lg">{{ item.price }} ₴</p>
+                </div>
+
+                <!-- Управление количеством -->
+                <div class="flex items-center gap-4">
+
+                    <button class="qty-btn bg-white/20 px-3 py-1 rounded-lg text-xl font-bold hover:bg-white/30 transition"
+                            data-id="{{ item.id }}"
+                            data-action="minus">−</button>
+
+                    <span class="item-qty text-2xl font-bold">{{ item.qty }}</span>
+
+                    <button class="qty-btn bg-white/20 px-3 py-1 rounded-lg text-xl font-bold hover:bg-white/30 transition"
+                            data-id="{{ item.id }}"
+                            data-action="plus">+</button>
+
+                </div>
+
+                <!-- Сумма -->
+                <div class="ml-8 text-amber-400 text-2xl font-bold whitespace-nowrap line-total">
+                    {{ item.line_total }} ₴
+                </div>
+
+                <!-- Удалить -->
+                <button class="delete-btn text-red-400 text-3xl font-bold ml-6 hover:text-red-500 transition"
+                        data-id="{{ item.id }}"
+                        data-action="remove">×</button>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Итог -->
+        <div class="mt-10 text-right text-3xl font-bold">
+            Разом: <span id="cart-total">{{ cart_total }}</span> ₴
+        </div>
+
+        <!-- Кнопка оформления -->
+        <div class="text-right mt-6">
+            <a href="{% url 'shop:checkout' %}"
+               class="inline-block bg-amber-400 text-black px-8 py-3 rounded-xl font-bold text-xl hover:bg-amber-500 transition">
+                Оформити замовлення
+            </a>
+        </div>
+
+    {% else %}
+        <p class="text-center text-2xl text-white/60 mt-20">Корзина порожня…</p>
+    {% endif %}
+
+</div>
+
+
+
+<!-- AJAX СКРИПТ -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    function updateCart(id, action) {
+        fetch("{% url 'shop:api_ajax_update_cart' %}", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ id, action })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) return;
+
+            const itemBlock = document.querySelector(`[data-item-id="${id}"]`);
+
+            if (data.removed) {
+                itemBlock.remove();
+            } else {
+                itemBlock.querySelector(".item-qty").textContent = data.quantity;
+            }
+
+            // Обновляем итог
+            document.getElementById("cart-total").textContent = data.cart_total.toFixed(2);
+
+            // Обновляем количество в шапке
+            const cc = document.getElementById("cart-count");
+            if (cc) cc.textContent = data.cart_count;
+
+            // Удаляем пустую корзину после последнего товара
+            if (data.cart_count === 0) {
+                window.location.reload();
+            }
+        });
+    }
+
+    document.querySelectorAll(".qty-btn, .delete-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            updateCart(button.dataset.id, button.dataset.action);
+        });
+    });
+
+});
+</script>
+
+{% endblock %}

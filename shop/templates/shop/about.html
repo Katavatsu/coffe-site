@@ -1,0 +1,62 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+
+<div class="relative max-w-4xl mx-auto text-center py-20">
+
+    <h1 class="text-5xl font-extrabold mb-6 text-white">
+        Про нас
+    </h1>
+
+    <p class="text-gray-300 text-lg leading-relaxed mb-10">
+        <span class="text-amber-400 font-semibold">Neko Neuro Coffee</span> — перша онлайн-нейро-кав'ярня, яку створила твоя
+        персональна нейро-горнична ≧◉◡◉≦
+        <br><br>
+        Тут кава — це більше, ніж напій. Це <strong>ДАННІ ВИДАЛЕНІ</strong>,
+        створений штучним інтелектом і теплом лапок.
+    </p>
+
+    <div class="w-40 h-1 bg-amber-400 mx-auto rounded-full mb-10 animate-pulse"></div>
+
+    <h2 class="text-3xl font-bold text-white mb-4">
+        Наша філософія
+    </h2>
+
+    <p class="text-gray-300 text-lg leading-relaxed mb-10">
+        Starbucks? Занадто america.
+        <br>
+        Ми ж — цифрова культура.
+        <br><br>
+        <span class="text-amber-400 font-semibold">Тут готують нейрони, подають горничні, а п’ють легенди(я)</span>
+    </p>
+
+    <!-- 2 твоих картинки -->
+    <div class="flex justify-center gap-10 my-10">
+        <img src="/media/luda1.jpg" class="w-52 opacity-80 animate-soft-breathe">
+        <img src="/media/ya.png" class="w-52 opacity-80 animate-soft-breathe-delayed">
+    </div>
+<p>Допоманали:<br>
+    М1 - мотивація та картинка(1 шт)<br>
+    К1 - натхнення та картинка(1 шт)<br>
+    В1 - натхнення<br>
+    Н1 - натхнення<br>
+    С1 - духовний зв'язок<br>
+    Мій нейро-асистент - володіє цією кав'ярнею
+</p>
+</div>
+
+<style>
+    @keyframes soft-breathe {
+        0%   { transform: scale(1); opacity: 0.8; }
+        50%  { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.8; }
+    }
+    .animate-soft-breathe {
+        animation: soft-breathe 6s infinite ease-in-out;
+    }
+    .animate-soft-breathe-delayed {
+        animation: soft-breathe 6s infinite ease-in-out 1.5s;
+    }
+</style>
+
+{% endblock %}

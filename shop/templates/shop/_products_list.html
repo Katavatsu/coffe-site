@@ -1,0 +1,23 @@
+{% for product in products %}
+<div class="bg-white/5 p-4 rounded-2xl flex flex-col hover:scale-[1.02] transition">
+
+    <!-- Кликабельная область товара -->
+    <a href="{{ product.get_absolute_url }}" class="block mb-4">
+        <div class="h-44 bg-white/5 rounded-lg overflow-hidden">
+            <img src="{{ product.image.url }}" class="object-cover w-full h-full">
+        </div>
+        <h3 class="font-semibold text-lg">{{ product.name }}</h3>
+        <p class="text-white/60 text-sm">{{ product.description|truncatechars:110 }}</p>
+    </a>
+
+    <button
+        type="button"
+        onclick="event.stopPropagation(); event.preventDefault(); addToCart({{ product.id }})"
+        class="bg-yellow-400 text-black px-4 py-2 rounded-lg font-semibold shadow hover:scale-105 transition">
+        В корзину
+    </button>
+
+
+</div>
+
+{% endfor %}

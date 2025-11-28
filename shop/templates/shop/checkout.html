@@ -1,0 +1,142 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* ---------------- CYBERPUNK STYLES ---------------- */
+
+.cyber-container {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(255, 230, 0, 0.4);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(255, 230, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+/* neon frame glow */
+.cyber-container::before,
+.cyber-container::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid rgba(0,255,255,0.3);
+    border-radius: 14px;
+    animation: frame-glow 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes frame-glow {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* scan-line effect */
+.cyber-container::after {
+    animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+    0% { clip-path: inset(0 0 95% 0); }
+    100% { clip-path: inset(95% 0 0 0); }
+}
+
+/* ----------- INPUTS ------------ */
+
+.cyber-input input,
+.cyber-input textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(10,10,10,0.7);
+    color: #ffe680;
+    border: 1px solid rgba(255, 230, 0, 0.4);
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.cyber-input input:focus,
+.cyber-input textarea:focus {
+    border-color: cyan;
+    box-shadow: 0 0 12px cyan;
+}
+
+/* ----------- TITLE ------------ */
+
+.cyber-title {
+    font-size: 36px;
+    text-align: center;
+    color: #ffe069;
+    font-weight: 800;
+    margin-bottom: 20px;
+    /*text-shadow: 0 0 10px #ffe069;*/
+    /*animation: glitch 3s infinite;*/
+}
+
+@keyframes glitch {
+    0%, 100% { text-shadow: 0 0 10px #ffe069; }
+    40% { text-shadow: 2px 0 red, -2px 0 cyan; }
+    60% { text-shadow: -2px 0 red, 2px 0 cyan; }
+}
+
+/* -------- BUTTON -------- */
+
+.cyber-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ffe066, #ffea9c);
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    color: #000;
+    font-size: 20px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #ffe066;
+}
+
+/* charging effect */
+.cyber-btn::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255,255,255,0.4);
+    animation: charge 2s infinite;
+}
+
+@keyframes charge {
+    0% { width: 0%; }
+    50% { width: 100%; }
+    100% { width: 0%; }
+}
+</style>
+
+<div class="cyber-container">
+    <h1 class="cyber-title">Оформлення замовлення</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="cyber-input">
+            {{ form.as_p }}
+        </div>
+
+        <button class="cyber-btn mt-4">Підтвердити</button>
+    </form>
+</div>
+
+{% endblock %}

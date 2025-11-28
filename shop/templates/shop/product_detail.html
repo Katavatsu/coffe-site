@@ -1,0 +1,199 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+
+<style>
+/* ---------------- CYBERPUNK PRODUCT PAGE ---------------- */
+
+/* плавне з’явлення */
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* неонові панелі */
+.cyber-panel {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 230, 0, 0.35);
+    box-shadow: 0 0 25px rgba(255, 255, 0, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* скан-лінії */
+.cyber-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+@keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* неон-картинка */
+.cyber-img {
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.15), 0 0 40px rgba(255,215,0,0.25);
+    transition: 0.25s;
+}
+.cyber-img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(255,255,255,0.2), 0 0 60px rgba(255,215,0,0.35);
+}
+
+/* ціна */
+.cyber-price {
+    font-size: 32px;
+    color: #ffd34a;
+    font-weight: 800;
+    text-shadow: 0 0 12px #ffd34a;
+}
+
+/* кнопка */
+.cyber-btn {
+    background: linear-gradient(90deg, #ffe066, #ffea9c);
+    color: black;
+    font-weight: 700;
+    padding: 14px 26px;
+    border-radius: 10px;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+.cyber-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px #ffe066;
+}
+.cyber-btn::after {
+    content: "";
+    position: absolute;
+    left: -40%;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: rgba(255,255,255,0.45);
+    transform: skewX(-20deg);
+    animation: shine 2.2s infinite;
+}
+@keyframes shine {
+    0% { left: -40%; }
+    60% { left: 110%; }
+    100% { left: 110%; }
+}
+
+/* RELATED PRODUCTS */
+.related-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 14px;
+    transition: 0.25s;
+    backdrop-filter: blur(5px);
+}
+.related-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(255,215,0,0.3);
+}
+.related-img {
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+</style>
+
+<div class="max-w-5xl mx-auto mt-20 fade-in">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- КАРТИНКА -->
+        <div class="cyber-panel">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="cyber-img w-full">
+        </div>
+
+        <!-- ІНФО -->
+        <div class="cyber-panel">
+
+            <h1 class="text-4xl font-extrabold mb-4 text-white tracking-wide">
+                {{ product.name }}
+            </h1>
+
+            <p class="cyber-price mb-6">
+                {{ product.price }} ₴
+            </p>
+
+            <p class="text-white/80 leading-relaxed mb-8 text-lg">
+                {{ product.description }}
+            </p>
+
+            <button onclick="addToCart(event, {{ product.id }})"
+                class="cyber-btn text-xl">
+                Додати в кошик
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ПОХОЖІ ТОВАРИ -->
+    {% if related %}
+    <h2 class="text-3xl font-bold mt-16 mb-6 text-white tracking-wide">Схожі товари</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {% for r in related %}
+        <a href="{{ r.get_absolute_url }}" class="related-card block">
+            <img src="{{ r.image.url }}" class="related-img w-full">
+            <div class="font-semibold text-lg text-white">{{ r.name }}</div>
+            <div class="text-yellow-400 font-bold text-lg">{{ r.price }} ₴</div>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const csrftoken = getCookie("csrftoken");
+
+async function addToCart(event, productId) {
+  try {
+    const resp = await fetch("{% url 'shop:api_add_to_cart' %}", {
+      method: 'POST',
+      headers: {
+        'X-CSRFToken': csrftoken,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams({ product_id: productId, quantity: 1 })
+    });
+
+    const data = await resp.json();
+
+    if (data.ok) {
+      const cartCount = document.getElementById("cart-count");
+      if (cartCount) cartCount.textContent = data.cart_count;
+
+      const btn = event.target;
+      btn.innerText = "Додано!";
+      setTimeout(() => { btn.innerText = "Додати в кошик"; }, 1000);
+    }
+
+  } catch(e) {
+    console.error(e);
+    alert("Помилка сервера");
+  }
+}
+</script>
+{% endblock %}

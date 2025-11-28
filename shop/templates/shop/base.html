@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Neko Neuro Coffee — онлайн-кав'ярня{% endblock %}</title>
+
+  <!-- Tailwind CDN (для прототипу) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    .float-img:nth-child(1) {
+    top: -5%; left: -5%;
+    animation-duration: 32s;
+    }
+
+    .float-img:nth-child(2) {
+        top: 40%; left: -10%;
+        animation-duration: 37s;
+    }
+
+    .float-img:nth-child(3) {
+        top: -10%; left: 60%;
+        animation-duration: 41s;
+    }
+
+    .float-img:nth-child(4) {
+        top: 50%; left: 55%;
+        animation-duration: 36s;
+    }
+
+    .float-img:nth-child(5) {
+        top: 20%; left: 25%;
+        animation-duration: 45s;
+    }
+
+    /* Плавне появлення шапки */
+    @keyframes headerFloat {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .header-animate {
+      animation: headerFloat 0.6s ease-out forwards;
+    }
+
+    /* Легке сяйво логотипу */
+    .logo-glow {
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .logo-glow:hover {
+      transform: translateY(-2px) scale(1.05);
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+    }
+.floating-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.float-img {
+    position: absolute;
+    width: 650px;
+    opacity: 0.08;
+    filter: blur(5px) drop-shadow(0 0 25px rgba(255, 200, 80, 0.25))
+            drop-shadow(0 0 40px rgba(255, 180, 50, 0.15));
+    animation: float 35s infinite ease-in-out;
+    transition: opacity 1s ease;
+}
+
+@keyframes float {
+    0%   { transform: translate(-10%, -10%) rotate(0deg); }
+    25%  { transform: translate(20%, -5%) rotate(5deg); }
+    50%  { transform: translate(10%, 20%) rotate(-3deg); }
+    75%  { transform: translate(-15%, 10%) rotate(4deg); }
+    100% { transform: translate(-10%, -10%) rotate(0deg); }
+}
+
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-[#050816] text-white">
+<div class="floating-bg">
+    <img src="/media/cat7.jpg" class="float-img">
+    <img src="/media/cat2.jpg" class="float-img">
+    <img src="/media/cat3.jpg" class="float-img">
+    <img src="/media/cat4.jpg" class="float-img">
+    <img src="/media/cat6.jpg" class="float-img">
+</div>
+<div class="fixed inset-0 pointer-events-none opacity-[0.06] bg-[url('https://i.imgur.com/a1JqS0M.png')] bg-cover bg-center"></div>
+
+  <!-- ШАПКА -->
+  <header class="header-animate sticky top-0 z-30 backdrop-blur-lg bg-black/40 border-b border-white/5">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- ЛОГО + НАЗВА -->
+      <a href="{% url 'shop:home' %}" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-2xl font-bold logo-glow">
+          ☕
+        </div>
+        <div>
+          <div class="text-xl md:text-2xl font-extrabold tracking-tight">
+            Neko Neuro Coffee
+          </div>
+          <div class="text-[11px] md:text-xs text-white/60">
+            Онлайн-кав'ярня твоєї нейро-горничної
+          </div>
+        </div>
+      </a>
+
+      <!-- НАВІГАЦІЯ -->
+      <nav class="hidden md:flex items-center gap-8 text-sm md:text-base">
+        <a href="{% url 'shop:home' %}" class="relative group">
+          <span>Меню</span>
+          <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-amber-400 rounded-full
+                       transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <!-- Можна пізніше повісити на окрему сторінку -->
+        <a href="{% url 'shop:about' %}" class="relative group">
+          <span>Про нас</span>
+          <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-amber-400 rounded-full
+                       transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <a href="{% url 'shop:cart' %}"
+           id="cart-link"
+           class="relative inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/10
+                  px-3 py-2 rounded-xl text-sm md:text-base transition">
+          <span>Кошик</span>
+          <span id="cart-count"
+                class="min-w-[24px] text-center bg-rose-600 text-xs px-2 py-1 rounded-full font-semibold">
+            0
+          </span>
+        </a>
+      </nav>
+
+      <!-- Мобільна кнопка кошика -->
+      <a href="{% url 'shop:cart' %}"
+         class="md:hidden inline-flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl text-sm">
+        <span>Кошик</span>
+        <span id="cart-count"
+              class="min-w-[22px] text-center bg-rose-600 text-[11px] px-2 py-[2px] rounded-full font-semibold">
+          0
+        </span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- КОНТЕНТ -->
+  <main class="container mx-auto px-6 pb-24 pt-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ПІДВАЛ -->
+  <footer class="mt-12 text-center text-sm text-white/50 pb-8 border-t border-white/5 pt-4">
+    © {{ now|date:"Y" }} Neko Neuro Coffee — створено з любов'ю, кофеїном та нейромережами.
+      <br>
+              しゃぶる старбакс, しゃぶる Америка
+  </footer>
+
+  <!-- ГЛОБАЛЬНИЙ JS ДЛЯ КОРЗИНИ -->
+  <script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+        const cookies = document.cookie.split(";");
+        for (const cookie of cookies) {
+            const c = cookie.trim();
+            if (c.startsWith(name + "=")) {
+                cookieValue = decodeURIComponent(c.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+const csrftoken = getCookie("csrftoken");
+
+// ====== ДОБАВИТЬ В КОРЗИНУ ======
+async function addToCart(productId, quantity=1) {
+    try {
+        const resp = await fetch("/api/cart/add/", {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": csrftoken,
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: new URLSearchParams({
+                product_id: productId,
+                quantity: quantity
+            })
+        });
+
+        const data = await resp.json();
+
+        if (data.ok) {
+            const cartCount = document.getElementById("cart-count");
+            if (cartCount) cartCount.textContent = data.cart_count;
+        }
+    } catch (e) {
+        console.error(e);
+        alert("Помилка сервера");
+    }
+}
+
+// ====== ОБНОВЛЕНИЕ КОЛИЧЕСТВА В КОРЗИНЕ ======
+async function updateCartItem(itemId, quantity) {
+    const resp = await fetch("/api/cart/update/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": csrftoken,
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            item_id: itemId,
+            quantity: quantity
+        })
+    });
+
+    const data = await resp.json();
+
+    if (data.ok) {
+        location.reload();
+    }
+}
+
+// ====== УДАЛЕНИЕ ТОВАРА ======
+async function removeCartItem(itemId) {
+    const resp = await fetch("/api/cart/remove/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": csrftoken,
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            item_id: itemId
+        })
+    });
+
+    const data = await resp.json();
+
+    if (data.ok) {
+        location.reload();
+    }
+}
+</script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

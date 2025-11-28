@@ -1,0 +1,332 @@
+{% extends "shop/base.html" %}
+{% block title %}Меню — Neko Maid Coffee{% endblock %}
+
+{% block content %}
+
+<!-- HERO BLOCK CLEAN VERSION -->
+<section class="relative w-full h-[500px] md:h-[570px] rounded-3xl overflow-hidden mb-16 border border-white/10 shadow-2xl">
+
+  <!-- BACKGROUND -->
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('/media/bg.jpg');">
+  </div>
+
+  <!-- FOG OVERLAY -->
+  <div id="fog"
+       class="absolute inset-0 pointer-events-none"
+       style="
+         background: radial-gradient(circle at 50% 70%, rgba(255,255,255,0.18), rgba(0,0,0,0) 70%);
+         mix-blend-mode: screen;
+       ">
+  </div>
+
+  <!-- LEFT MAID -->
+  <img id="hero-maid"
+       src="/media/maid.png"
+       class="absolute bottom-0 left-6 h-[88%] opacity-80 object-contain select-none pointer-events-none"
+       alt="Maid">
+
+  <!-- RIGHT MAID (MIRRORED) -->
+  <img id="hero-maid2"
+       src="/media/maid2.png"
+       class="absolute bottom-0 right-6 h-[88%] opacity-80 object-contain select-none pointer-events-none"
+       alt="Maid">
+
+  <!-- CENTER TEXT -->
+  <div class="relative z-10 flex flex-col items-center justify-center text-center h-full px-6">
+    <h1 class="glitch-title text-4xl md:text-6xl font-extrabold mb-4">
+  Ласкаво просимо до <br>
+  <span class="text-amber-400">Neko Neuro Coffee</span>
+</h1>
+
+<!--<style>-->
+<!--/* Акуратне плавне появлення */-->
+<!--.glitch-title {-->
+<!--    position: relative;-->
+<!--    animation: fadeIn 1.4s ease-out forwards;-->
+<!--    opacity: 0;-->
+<!--}-->
+
+<!--@keyframes fadeIn {-->
+<!--    0% { opacity: 0; transform: translateY(25px); }-->
+<!--    100% { opacity: 1; transform: translateY(0); }-->
+<!--}-->
+
+
+<!--/* -&#45;&#45; ЛЕГКИЙ RGB-GLITCH -&#45;&#45; */-->
+<!--.glitch-title span {-->
+<!--    position: relative;-->
+<!--    display: inline-block;-->
+<!--}-->
+
+<!--/* красная тень */-->
+<!--.glitch-title span::before,-->
+<!--.glitch-title span::after {-->
+<!--    content: attr(data-text);-->
+<!--    position: absolute;-->
+<!--    top: 0;-->
+<!--    left: 0;-->
+<!--    pointer-events: none;-->
+<!--    opacity: 0.25;-->
+<!--}-->
+
+<!--.glitch-title span::before {-->
+<!--    color: #ff0040; -->
+<!--    animation: glitchRed 1.8s infinite ease-in-out;-->
+<!--}-->
+
+<!--.glitch-title span::after {-->
+<!--    color: #00eaff; -->
+<!--    animation: glitchBlue 1.8s infinite ease-in-out;-->
+<!--}-->
+
+
+<!--@keyframes glitchRed {-->
+<!--    0%   { transform: translate(0,0); }-->
+<!--    30%  { transform: translate(-2px, -1px); }-->
+<!--    60%  { transform: translate(-1px, 1px); }-->
+<!--    100% { transform: translate(0,0); }-->
+<!--}-->
+
+<!--@keyframes glitchBlue {-->
+<!--    0%   { transform: translate(0,0); }-->
+<!--    30%  { transform: translate(2px, 1px); }-->
+<!--    60%  { transform: translate(1px, -1px); }-->
+<!--    100% { transform: translate(0,0); }-->
+<!--}-->
+<!--</style>-->
+
+<!--<script>-->
+<!--document.addEventListener("DOMContentLoaded", () => {-->
+<!--    const el = document.querySelector(".glitch-title span");-->
+<!--    if (el) el.setAttribute("data-text", el.textContent);-->
+<!--});-->
+<!--</script>-->
+
+<p class="cyber-subtitle text-xl md:text-2xl text-center max-w-4xl mx-auto leading-relaxed">
+    <span class="glitch-line"
+          data-text="Поринь у світ преміальної нейро-естетики та кавових брейндансів.">
+        Поринь у світ преміальної нейро-естетики та кавових брейндансів.
+    </span>
+    <br>
+    <span class="glitch-line"
+          data-text="Нейрокава, брейнданси, естетика 20XX.">
+        Нейрокава, брейнданси, естетика 20XX.
+    </span>
+
+    <br><br>
+
+    <span class="text-yellow-400 font-semibold neon-glitch">
+        <strong>しゃぶる старбакс, しゃぶる Америка</strong>
+    </span>
+</p>
+
+<style>
+/* Плавная поява всього підзаголовка */
+.cyber-subtitle {
+    color: rgba(255,255,255,0.85);
+    animation: fadeIn 1.8s ease-out forwards;
+}
+
+/* Легкий неоновий пульс для слогану */
+.neon-glitch {
+    animation: neonPulse 2.5s ease-in-out infinite;
+}
+
+/* Глітч-ефект рядка */
+.glitch-line {
+    position: relative;
+    display: inline-block;
+}
+
+/* Додаткові "примари" тексту — матричний шум */
+.glitch-line::before,
+.glitch-line::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    font-family: "Courier New", monospace;
+    color: #00ffaa;
+    opacity: 0.12;
+    animation: matrixNoise 2.8s infinite;
+}
+
+/* Лейр злегка зсунений */
+.glitch-line::before {
+    transform: translate(-2px, -1px);
+}
+.glitch-line::after {
+    transform: translate(2px, 1px);
+}
+
+/* Fade-in */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Неоновий пульс */
+@keyframes neonPulse {
+    0%   { text-shadow: 0 0 4px rgba(255, 215, 0, .6), 0 0 12px rgba(255, 215, 0, .4); }
+    50%  { text-shadow: 0 0 10px rgba(255, 215, 0, 1), 0 0 24px rgba(255, 215, 0, .8); }
+    100% { text-shadow: 0 0 4px rgba(255, 215, 0, .6), 0 0 12px rgba(255, 215, 0, .4); }
+}
+
+/* "Сканування" тексту, ефект цифрового шуму */
+@keyframes matrixNoise {
+    0%   { clip-path: inset(0 0 90% 0); opacity: .1; }
+    25%  { clip-path: inset(30% 0 40% 0); opacity: .2; }
+    50%  { clip-path: inset(60% 0 10% 0); opacity: .15; }
+    75%  { clip-path: inset(10% 0 70% 0); opacity: .1; }
+    100% { clip-path: inset(0 0 90% 0); opacity: .2; }
+}
+</style>
+  </div>
+</section>
+
+<style>
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-down { animation: fade-in-down .8s forwards; }
+.animate-fade-in { animation: fade-in 1s forwards .2s; }
+.animate-fade-in-up { animation: fade-in-up .9s forwards .4s; }
+
+/* Fog breathing */
+@keyframes fogBreath {
+  0%   { opacity: 0.45; }
+  50%  { opacity: 0.65; }
+  100% { opacity: 0.45; }
+}
+
+#fog {
+  animation: fogBreath 6s ease-in-out infinite;
+}
+</style>
+
+<script>
+// BREATHING FOR BOTH MAIDS
+function breathe(el) {
+  el.animate(
+    [
+      { transform: "scale(1)" },
+      { transform: "scale(1.015)" },
+      { transform: "scale(1)" }
+    ],
+    {
+      duration: 3000,
+      iterations: Infinity,
+      easing: "ease-in-out"
+    }
+  );
+}
+
+breathe(document.getElementById("hero-maid"));
+breathe(document.getElementById("hero-maid2"));
+</script>
+
+<style>
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-down { animation: fade-in-down 0.8s ease-out forwards; }
+.animate-fade-in { animation: fade-in 1s ease-out forwards 0.2s; }
+.animate-fade-in-up { animation: fade-in-up 0.9s ease-out forwards 0.3s; }
+</style>
+
+<h1 class="text-center text-3xl md:text-4xl font-extrabold mb-10">Меню</h1>
+
+<!-- Категорії -->
+<div class="flex justify-center gap-3 mb-8">
+  {% for cat in categories %}
+    <a href="?category={{ cat.slug }}{% if sort %}&sort={{ sort }}{% endif %}"
+       class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition
+              {% if active_category == cat.slug %}ring-2 ring-amber-400{% endif %}">
+      {{ cat.name }}
+    </a>
+  {% endfor %}
+</div>
+
+<!-- Сортування -->
+<div class="flex justify-center mb-10">
+  <form method="GET" class="flex items-center gap-3 bg-white/10 px-4 py-2 rounded-xl border border-white/10">
+    {% if active_category %}
+      <input type="hidden" name="category" value="{{ active_category }}">
+    {% endif %}
+
+    <label for="sort" class="text-white/70 text-sm">Сортувати:</label>
+
+    <select name="sort" id="sort"
+            class="bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none">
+      <option value="">Без сортування</option>
+      <option value="price_asc"  {% if sort == "price_asc" %}selected{% endif %}>Ціна ↑</option>
+      <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Ціна ↓</option>
+      <option value="new"        {% if sort == "new" %}selected{% endif %}>Новинки</option>
+    </select>
+
+    <button class="bg-amber-400 text-black px-4 py-2 rounded-xl font-semibold hover:bg-amber-300 transition">
+      ОК
+    </button>
+  </form>
+</div>
+
+<!-- Сітка товарів — 4 в ряд -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+  {% for product in products %}
+   <a href="{% url 'shop:product_detail' product.slug %}"
+   class="bg-white/5 rounded-2xl border border-white/10 overflow-hidden shadow-lg hover:shadow-xl transition block">
+
+  {% if product.image %}
+    <img src="{{ product.image.url }}"
+         alt="{{ product.name }}"
+         class="w-full h-40 object-cover">
+  {% else %}
+    <div class="w-full h-40 bg-white/10 flex items-center justify-center text-white/40 text-sm">
+      Немає фото
+    </div>
+  {% endif %}
+
+  <div class="p-4">
+    <div class="flex justify-between items-center mb-1">
+      <h2 class="font-bold text-lg">{{ product.name }}</h2>
+      <span class="text-amber-400 font-extrabold text-lg">{{ product.price }} ₴</span>
+    </div>
+
+    <p class="text-white/60 text-sm mb-4">{{ product.description|truncatechars:70 }}</p>
+
+    <button onclick="event.preventDefault(); addToCart({{ product.id }})"
+            class="w-full bg-amber-400 hover:bg-amber-300 text-black font-semibold py-2 rounded-xl transition active:scale-95">
+      Додати в кошик
+    </button>
+  </div>
+</a>
+
+  {% endfor %}
+
+</div>
+
+{% endblock %}
